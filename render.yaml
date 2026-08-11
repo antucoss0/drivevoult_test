@@ -1,0 +1,13 @@
+# Render Blueprint for the DriveVolt OCPP 1.6-J Test Server
+# Deploys a free Web Service that natively supports WebSocket (wss://) connections.
+services:
+  - type: web
+    name: drivevolt-ocpp
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
